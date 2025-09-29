@@ -21,6 +21,28 @@ namespace Academico.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Academico.Models.Departamento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("InstituicaoId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstituicaoId");
+
+                    b.ToTable("Departamentos");
+                });
+
             modelBuilder.Entity("Academico.Models.Instituicao", b =>
                 {
                     b.Property<long>("InstituicaoID")
@@ -40,6 +62,17 @@ namespace Academico.Migrations
                     b.HasKey("InstituicaoID");
 
                     b.ToTable("Instituicoes");
+                });
+
+            modelBuilder.Entity("Academico.Models.Departamento", b =>
+                {
+                    b.HasOne("Academico.Models.Instituicao", "Institucao")
+                        .WithMany()
+                        .HasForeignKey("InstituicaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Institucao");
                 });
 #pragma warning restore 612, 618
         }
